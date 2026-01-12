@@ -7,7 +7,7 @@
 //! # Example
 //!
 //! ```no_run
-//! use amp_rs::{execute, AmpOptions, StreamMessage};
+//! use amp_sdk::{execute, AmpOptions, StreamMessage};
 //! use futures::StreamExt;
 //!
 //! #[tokio::main]

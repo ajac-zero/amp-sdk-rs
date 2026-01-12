@@ -1,5 +1,5 @@
 [package]
-name = "amp-rs"
+name = "amp-sdk"
 description = "Rust SDK for Amp, an agentic coding assistant"
 version = "0.1.0"
 edition = "2024"

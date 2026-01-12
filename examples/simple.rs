@@ -1,4 +1,4 @@
-use amp_rs::{execute, AmpOptions, AssistantContent, StreamMessage};
+use amp_sdk::{execute, AmpOptions, AssistantContent, StreamMessage};
 use futures::StreamExt;
 
 #[tokio::main]

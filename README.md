@@ -40,7 +40,7 @@ Add to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-amp-rs = "0.1"
+amp-sdk = "0.1"
 ```
 
 Once installed, add your API key to the environment. You can access your API key at [ampcode.com/settings](https://ampcode.com/settings).
@@ -52,7 +52,7 @@ If you already have the Amp CLI installed locally, you can log in using the foll
 Now that you have the SDK installed and your API key set up, you can start using Amp with the `execute()` function:
 
 ```rust
-use amp_rs::{execute, AmpOptions, StreamMessage};
+use amp_sdk::{execute, AmpOptions, StreamMessage};
 use futures::StreamExt;
 
 #[tokio::main]
@@ -87,7 +87,7 @@ The `execute()` function only requires that you provide a `prompt` to get starte
 The SDK streams different types of messages as your agent executes:
 
 ```rust
-use amp_rs::{execute, AmpOptions, AssistantContent, StreamMessage};
+use amp_sdk::{execute, AmpOptions, AssistantContent, StreamMessage};
 use futures::StreamExt;
 
 #[tokio::main]
@@ -129,7 +129,7 @@ async fn main() {
 Continue conversations across multiple interactions:
 
 ```rust
-use amp_rs::{execute, AmpOptions, ContinueThread};
+use amp_sdk::{execute, AmpOptions, ContinueThread};
 
 let options = AmpOptions::builder()
     .continue_thread(ContinueThread::Latest)
@@ -170,7 +170,7 @@ let options = AmpOptions::builder()
 See what's happening under the hood:
 
 ```rust
-use amp_rs::{AmpOptions, LogLevel};
+use amp_sdk::{AmpOptions, LogLevel};
 
 let options = AmpOptions::builder()
     .log_level(LogLevel::Debug)
@@ -182,7 +182,7 @@ let options = AmpOptions::builder()
 Control which tools Amp can use with fine-grained permissions:
 
 ```rust
-use amp_rs::{AmpOptions, Permission, PermissionAction};
+use amp_sdk::{AmpOptions, Permission, PermissionAction};
 
 let options = AmpOptions::builder()
     .permissions(vec![
