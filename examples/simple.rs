@@ -5,7 +5,7 @@ use futures::StreamExt;
 async fn main() {
     let prompt = std::env::args().nth(1).unwrap_or_else(|| "What is 2 + 2?".to_string());
 
-    let options = AmpOptions::new().dangerously_allow_all();
+    let options = AmpOptions::builder().dangerously_allow_all(true).build();
 
     let mut stream = std::pin::pin!(execute(&prompt, Some(options)));
 

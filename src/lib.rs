@@ -12,7 +12,7 @@
 //!
 //! #[tokio::main]
 //! async fn main() {
-//!     let options = AmpOptions::new().dangerously_allow_all();
+//!     let options = AmpOptions::builder().dangerously_allow_all(true).build();
 //!
 //!     let mut stream = std::pin::pin!(execute("What is 2 + 2?", Some(options)));
 //!

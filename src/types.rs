@@ -1,3 +1,4 @@
+use bon::Builder;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
@@ -289,7 +290,8 @@ pub enum PermissionContext {
     Subagent,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, Builder)]
+#[builder(on(String, into))]
 pub struct Permission {
     pub tool: String,
     pub action: PermissionAction,
@@ -303,42 +305,27 @@ pub struct Permission {
 
 impl Permission {
     pub fn new(tool: impl Into<String>, action: PermissionAction) -> Self {
-        Self {
-            tool: tool.into(),
-            action,
-            matches: None,
-            context: None,
-            to: None,
-        }
-    }
-
-    pub fn with_matches(mut self, matches: serde_json::Value) -> Self {
-        self.matches = Some(matches);
-        self
-    }
-
-    pub fn with_context(mut self, context: PermissionContext) -> Self {
-        self.context = Some(context);
-        self
+        Self::builder().tool(tool).action(action).build()
     }
 
     pub fn delegate(tool: impl Into<String>, to: impl Into<String>) -> Self {
-        Self {
-            tool: tool.into(),
-            action: PermissionAction::Delegate,
-            matches: None,
-            context: None,
-            to: Some(to.into()),
-        }
+        Self::builder()
+            .tool(tool)
+            .action(PermissionAction::Delegate)
+            .to(to.into())
+            .build()
     }
 }
 
-#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize, Builder)]
 pub struct McpServer {
+    #[builder(into)]
     pub command: String,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    #[builder(default)]
     pub args: Vec<String>,
     #[serde(default, skip_serializing_if = "HashMap::is_empty")]
+    #[builder(default)]
     pub env: HashMap<String, String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub disabled: Option<bool>,
@@ -390,88 +377,20 @@ pub enum ContinueThread {
     ThreadId(String),
 }
 
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Builder)]
+#[builder(on(String, into))]
 pub struct AmpOptions {
     pub cwd: Option<String>,
+    #[builder(default)]
     pub dangerously_allow_all: bool,
     pub visibility: Option<Visibility>,
     pub settings_file: Option<String>,
     pub log_level: Option<LogLevel>,
     pub log_file: Option<String>,
+    #[builder(default)]
     pub env: HashMap<String, String>,
     pub continue_thread: Option<ContinueThread>,
     pub mcp_config: Option<McpConfig>,
     pub toolbox: Option<String>,
     pub permissions: Option<Vec<Permission>>,
-}
-
-impl AmpOptions {
-    pub fn new() -> Self {
-        Self::default()
-    }
-
-    pub fn cwd(mut self, cwd: impl Into<String>) -> Self {
-        self.cwd = Some(cwd.into());
-        self
-    }
-
-    pub fn dangerously_allow_all(mut self) -> Self {
-        self.dangerously_allow_all = true;
-        self
-    }
-
-    pub fn visibility(mut self, visibility: Visibility) -> Self {
-        self.visibility = Some(visibility);
-        self
-    }
-
-    pub fn settings_file(mut self, path: impl Into<String>) -> Self {
-        self.settings_file = Some(path.into());
-        self
-    }
-
-    pub fn log_level(mut self, level: LogLevel) -> Self {
-        self.log_level = Some(level);
-        self
-    }
-
-    pub fn log_file(mut self, path: impl Into<String>) -> Self {
-        self.log_file = Some(path.into());
-        self
-    }
-
-    pub fn env(mut self, key: impl Into<String>, value: impl Into<String>) -> Self {
-        self.env.insert(key.into(), value.into());
-        self
-    }
-
-    pub fn continue_latest(mut self) -> Self {
-        self.continue_thread = Some(ContinueThread::Latest);
-        self
-    }
-
-    pub fn continue_thread(mut self, thread_id: impl Into<String>) -> Self {
-        self.continue_thread = Some(ContinueThread::ThreadId(thread_id.into()));
-        self
-    }
-
-    pub fn mcp_config(mut self, config: McpConfig) -> Self {
-        self.mcp_config = Some(config);
-        self
-    }
-
-    pub fn toolbox(mut self, path: impl Into<String>) -> Self {
-        self.toolbox = Some(path.into());
-        self
-    }
-
-    pub fn permission(mut self, permission: Permission) -> Self {
-        self.permissions.get_or_insert_with(Vec::new).push(permission);
-        self
-    }
-
-    pub fn permissions(mut self, permissions: Vec<Permission>) -> Self {
-        self.permissions = Some(permissions);
-        self
-    }
 }
